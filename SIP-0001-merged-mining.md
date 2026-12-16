@@ -156,6 +156,11 @@ proposal: no premine, no developer fee.
 - A new P2P protocol version carries the witness field. After activation, nodes that do not understand AuxPoW (today's
   Go nodes) cannot validate merged-mined blocks and must be replaced by the Rust node. Before activation, the Rust node
   keeps protocol version 5 for compatibility with Go nodes.
+  *Correction 2026-12-16:* there is **no** new protocol version. The witness travels as an optional field of the block
+  header message (`auxPow`, field 15), which older nodes ignore. The Rust node announces version 7, the same as upstream
+  rusty-kaspa v1.0.1, and speaks version 5 with Go nodes, before and after activation (**Verified** in sedra-rusty
+  `sedra-v0.2.0-testnet.1`: `protocol/p2p/proto/p2p.proto:79-81`, `protocol/flows/src/flow_context.rs:65` and `:794`).
+  The validation rules do not change, and old nodes must still be replaced.
 - The release that contains the rule is signed, reproducibly built and published with checksums.
 
 ## 6. Pools and miners
