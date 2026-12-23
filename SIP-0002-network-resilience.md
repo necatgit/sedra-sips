@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Draft, open for public comment** (since 2026-11-25); no code yet. Was an idea from 2026-11-07 to 2026-11-25. Stage 4 dropped and neighbour sharing added to Stage 3 by Nec on 2026-11-25; the VPS made the main public node (Stage 1) by Nec on 2026-11-26 |
+| Status | **Draft, open for public comment** (since 2026-11-25); no code yet. Was an idea from 2026-11-07 to 2026-11-25. Stage 4 dropped and neighbour sharing added to Stage 3 by Nec on 2026-11-25; the VPS made the main public node (Stage 1) by Nec on 2026-11-26. Stage 1 started 2026-12-23: the VPS runs the main public node |
 | Author | Nec |
 | Discussion | [Issues of this repository](https://github.com/necatgit/sedra-sips/issues); tracking issue [necatgit/sedra-project#30](https://github.com/necatgit/sedra-project/issues/30) |
 | Created | 2026-11-07 |
@@ -60,7 +60,7 @@ open P2P port can connect out, but nobody can connect to them. Opening a Go node
 
 | Stage | What | Consensus change | Node release needed | Earliest start |
 |---|---|---|---|---|
-| 1 | The VPS as this project's main public node + seeder records + a guide for operators | No | No | After the testnet report (~2026-12-17) |
+| 1 | The VPS as this project's main public node + seeder records + a guide for operators | No | No | **Started 2026-12-23** (item 1 runs; items 2 and 3 open) |
 | 2 | More seeders and fallback peers in the node code, with listing rules | No | Yes (both nodes) | When Stage 1 runs and there are operators |
 | 3 | Peer memory ("parents and children") in the Rust node | No | Yes (Rust node) | Design now; code after the testnet |
 | 4 | Opt-in "I am alive" announcements | — | — | **Dropped** (Nec, 2026-11-25; see Stage 4) |
@@ -89,6 +89,15 @@ No dates are promised. "Earliest start" is the first moment the stage can begin,
      connection, and it is at a different provider from the two current fallback peers. The home Rust node stays
      public as a second node. The pool and the node it mines on stay at home: the host's terms forbid mining, and a
      pool needs its node close by.
+
+   **Running since 2026-12-23.** `62.83.121.25:22111`, sedra-rusty 0.1.1 (signed release, checksum verified), RPC on
+   localhost only, no mining, no wallet. **Verified** 2026-12-23 04:38 UTC: synced, the same `virtualDaaScore`
+   (65,229,842) and pruning point as this project's home node; port 22111 answers from outside, 22110 does not. It is
+   checked every 10 minutes. It moves to the next release when that is published.
+
+   The first sync took 22 minutes, from one of the two fallback peers (`169.58.111.191`): it served a complete sync,
+   from the pruning proof to the tip (evidence for Q5: one of the two peers, one run). About 5 of the 22 minutes were
+   the peer preparing its proof.
 2. **Ask the Sedra team to put independent nodes into the seeder records.** `sedra-seed-2` and `sedra-seed-3` are
    empty. The team already accepted in principle (reply draft of 2026-11-23, letter item A11) to add this project's
    home Rust node as an extra peer after their check; this project sends the address. Stage 1 adds a second request:
@@ -110,7 +119,7 @@ paths open. The seeder records depend on the team acting
 **Effort (Inferred).** VPS setup half a day (the hardening and the testnet node already exist); guide half a day;
 monitoring a few hours. Ongoing: updates with each node release.
 
-**Who acts.** Nec: VPS role decided 2026-11-26 (main public node); confirm the start at the ~12-17 testnet review,
+**Who acts.** Nec: VPS role decided 2026-11-26 (main public node), start confirmed 2026-12-23;
 send the addresses. Claude: set-up, monitoring, guide.
 Sedra team: add the records (A11 and the new item). Operators: run nodes.
 
@@ -271,7 +280,7 @@ nodes. Release binaries with checksums exist since v0.1.0; packages and a Docker
 - No consensus rules, no coins, no fork. Every stage is node software or operations; old and new nodes keep working
   together.
 - A draft is not a decision. No stage has a date. Nec decided on 2026-11-26 that the VPS becomes the main public node;
-  it starts after the testnet report at the earliest, and the seeder records still need the Sedra team's action (not
+  it runs since 2026-12-23, and the seeder records still need the Sedra team's action (not
   done on 2026-11-26). "Main" means the first address given out, not a node with special rights: every Sedra node is
   equal on the network.
 - More public nodes run by this project make Sedra less dependent on the team's servers, not on one person: two of the
