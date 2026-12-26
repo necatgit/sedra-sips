@@ -239,6 +239,8 @@ The IDs in brackets refer to the project's question list. Comments on any of the
    Kaspa header fork; merged mining pauses if it is late (section 4.6).
 4. Which Kaspa pools besides PuddlePool would support Sedra? (Q21) Pools known to mine SDR today (2026-11-09): Sedra's
    own pool, jsmining and PuddlePool. Whether the other two also mine Kaspa and would add merged mining is unknown.
+   *Corrected 2026-12-26:* Sedra has no pool of its own (Sedra owner, 2026-12-25), so the open question concerns
+   jsmining only.
 5. ~~How are the activation DAA score and notice period decided?~~ Decided 2026-11-09 (Q33): jointly with the Sedra
    team after the public testnet, with notice as short as the few operators can safely upgrade (section 5).
 6. Does the Sedra team support this proposal? (Q3) Not agreed yet.
