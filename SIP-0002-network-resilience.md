@@ -74,7 +74,7 @@ No dates are promised. "Earliest start" is the first moment the stage can begin,
 1. **The rented VPS becomes this project's main public mainnet node** after the public testnet (Nec, 2026-11-26; the
    draft of 2026-11-25 called it a second node). It runs the testnet seed
    until the testnet report (~2026-12-17, *updated 2026-11-26:* was ~12-21; [testnet/HOSTING.md](https://github.com/necatgit/sedra-project/blob/main/testnet/HOSTING.md)); after that it also runs the
-   released Rust node (`sedra-rusty` mainnet release, currently 0.2.0) as a P2P node:
+   released Rust node (`sedra-rusty` mainnet release, currently 0.2.1) as a P2P node:
    - P2P **TCP 22111 open**, RPC 22110 on localhost only, no mining (the host's terms forbid it), no wallet, no keys.
    - `--utxoindex` off unless needed; resources measured 2026-11-24: 3.0 GB data, 2.2 GiB memory, which fits the VPS
      (4 vCPU, 8 GB, 128 GB).
@@ -93,7 +93,7 @@ No dates are promised. "Earliest start" is the first moment the stage can begin,
    **Running since 2026-12-23.** `62.83.121.25:22111`, sedra-rusty 0.1.1 (signed release, checksum verified), RPC on
    localhost only, no mining, no wallet. **Verified** 2026-12-23 04:38 UTC: synced, the same `virtualDaaScore`
    (65,229,842) and pruning point as this project's home node; port 22111 answers from outside, 22110 does not. It is
-   checked every 10 minutes. *Updated 2026-12-28:* runs [sedra-rusty 0.2.0](https://github.com/necatgit/sedra-rusty/releases/tag/sedra-v0.2.0) since that day (new sync in 15 minutes).
+   checked every 10 minutes. *Updated 2026-12-28:* runs [sedra-rusty 0.2.0](https://github.com/necatgit/sedra-rusty/releases/tag/sedra-v0.2.0) since that day (new sync in 15 minutes), and [0.2.1](https://github.com/necatgit/sedra-rusty/releases/tag/sedra-v0.2.1) since 23:59 UTC the same day (no new sync).
 
    The first sync took 22 minutes, from one of the two fallback peers (`169.58.111.191`): it served a complete sync,
    from the pruning proof to the tip (evidence for Q5: one of the two peers, one run). About 5 of the 22 minutes were
