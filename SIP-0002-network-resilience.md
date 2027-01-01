@@ -25,6 +25,8 @@ Evidence for every line: [research/archive/2026-11-25-0030-network-measurements.
 - **DNS seeders (Verified, 2026-11-25 21:57 UTC, same answer from 1.1.1.1 and 8.8.8.8):** `sedra-seed-1` returns one
   fixed address (TTL 3600), which is one of the two fallback peers. `sedra-seed-2` and `sedra-seed-3` return **no
   address**. None of the three is a crawling seeder that hands out many current nodes; they are fixed DNS records.
+  *Update 2027-01-01:* `sedra-seed-2` returns 62.83.121.25 (this project's VPS node) since 2026-12-31. `sedra-seed-3`
+  still returns no address; it is planned after the team's second node is upgraded.
 - **Fallback peers (Verified):** the Go node has two hard-coded fallback peers (`169.58.126.141`, `169.58.111.191`,
   sedrad `domain/dagconfig/params.go:266-268@4a1153d8`), used only when the operator gives no `--addpeer` or
   `--connect`. Both are in the same /17 network of one hosting provider (RIPE RDAP, 2026-11-25). The Rust node has
